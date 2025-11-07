@@ -1,0 +1,59 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>System Breach Detected</title>
+  <style>
+    body {
+      background-color: black;
+      color: lime;
+      font-family: monospace;
+      padding: 20px;
+      overflow: hidden;
+    }
+    #terminal {
+      white-space: pre-line;
+      font-size: 14px;
+    }
+    .blink {
+      animation: blink 0.6s infinite alternate;
+    }
+    @keyframes blink {
+      from {opacity: 1;} to {opacity: 0;}
+    }
+  </style>
+</head>
+<body>
+  <div id="terminal"></div>
+
+  <script>
+    const terminal = document.getElementById("terminal");
+    const lines = [
+      "[ACCESSING DEVICE STORAGE]",
+      "Connecting to remote server...",
+      "Bypassing firewall...",
+      "Password found: **********",
+      "Extracting files...",
+      "Uploading data to server...",
+      "IP Address: 192.168.0.72 traced",
+      "Location locked: Bangladesh",
+      "Sending trojan payload...",
+      "Payload executed.",
+      "SYSTEM OVERRIDE COMPLETE",
+      "Your device is now under control."
+    ];
+
+    let index = 0;
+    function typeLine() {
+      if (index < lines.length) {
+        terminal.innerHTML += lines[index] + "\n";
+        index++;
+        setTimeout(typeLine, 500);
+      } else {
+        terminal.innerHTML += "\n> PROCESS FINISHED <";
+      }
+    }
+    typeLine();
+  </script>
+</body>
+</html>
